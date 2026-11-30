@@ -1,11 +1,10 @@
 #include <iostream>
 #include <string>
+#include <fstream>
+#include <cstdlib> // For system("start index.html") on Windows
 
 using namespace std;
 
-// ==========================================
-// 1. DATA STRUCTURES
-// ==========================================
 
 // Node for our Inventory Linked List
 struct ProductNode {
@@ -24,9 +23,9 @@ struct TransactionNode {
     TransactionNode* next; // Pointer to the previous sale in the stack
 };
 
-// ==========================================
-// 2. HELPER FUNCTIONS & OPERATIONS
-// ==========================================
+
+//2. HELPER FUNCTIONS & OPERATIONS
+
 
 // Function to add a product to the front of the Linked List
 void addProduct(ProductNode*& head, int id, string name, double price, int qty, int threshold) {
@@ -164,9 +163,67 @@ void generateLowStockReport(ProductNode* head) {
     delete[] arr; // Clean up array memory
 }
 
-// ==========================================
-// 3. MAIN PROGRAM LOOP
-// ==========================================
+// Call this whenever you add a product, make a sale, or undo a sale!
+void updateWebUI(ProductNode* head, double totalRevenue) {
+    ofstream file("index.html");
+
+    int totalItems = 0;
+    int lowStockCount = 0;
+    ProductNode* temp = head;
+    while (temp != nullptr) {
+        totalItems++;
+        if (temp->quantity <= temp->threshold) {
+            lowStockCount++;
+        }
+        temp = temp->next;
+    }
+
+    file << "<!DOCTYPE html>\n<html>\n<head>\n";
+    file << "<meta charset='UTF-8'>\n";
+    file << "<meta http-equiv='refresh' content='3'>\n";
+    file << "<title>ShelfSync Inventory</title>\n";
+    file << "<link rel='stylesheet' href='style.css'>\n";
+    file << "</head>\n<body>\n<div class='container'>\n";
+
+    file << "<header><h1>ShelfSync</h1><p>Small Business Inventory & Sales Dashboard</p></header>\n";
+
+    // Summary Cards
+    file << "<div class='stats'>\n";
+    file << "  <div class='card'><h3>Total Products</h3><p>" << totalItems << "</p></div>\n";
+    file << "  <div class='card'><h3>Low-Stock Alerts</h3><p>" << lowStockCount << "</p></div>\n";
+    file << "  <div class='card'><h3>Total Sales</h3><p>$" << totalRevenue << "</p></div>\n";
+    file << "</div>\n";
+
+    // Inventory Table (from your Linked List)
+    file << "<h2>Current Store Inventory</h2>\n";
+    file << "<table>\n<tr><th>ID</th><th>Product</th><th>Price</th><th>Stock</th><th>Threshold</th><th>Status</th></tr>\n";
+
+    temp = head;
+    while (temp != nullptr) {
+        bool isLow = (temp->quantity <= temp->threshold);
+        file << "<tr>";
+        file << "<td>" << temp->id << "</td>";
+        file << "<td>" << temp->name << "</td>";
+        file << "<td>$" << temp->price << "</td>";
+        file << "<td>" << temp->quantity << "</td>";
+        file << "<td>" << temp->threshold << "</td>";
+        if (isLow) {
+            file << "<td><span class='badge-low'>Low Stock!</span></td>";
+        } else {
+            file << "<td><span class='badge-ok'>In Stock</span></td>";
+        }
+        file << "</tr>\n";
+        temp = temp->next;
+    }
+
+    file << "</table>\n</div>\n</body>\n</html>";
+    file.close();
+}
+
+
+//3. MAIN PROGRAM LOOP
+
+
 int main() {
     ProductNode* inventoryHead = nullptr;
     TransactionNode* undoStackTop = nullptr;
@@ -184,7 +241,8 @@ int main() {
         cout << "3. Record a Sale\n";
         cout << "4. Undo Last Sale\n";
         cout << "5. Low-Stock Report\n";
-        cout << "6. Exit\n";
+        cout << "6. Open Dashboard\n";
+        cout << "7. Exit\n";
         cout << "Enter choice: ";
         cin >> choice;
 
@@ -231,7 +289,14 @@ int main() {
         else if (choice == 5) {
             generateLowStockReport(inventoryHead);
         }
-    } while (choice != 6);
+        else if (choice == 6){
+            updateWebUI(inventoryHead, 0.0);
+            system("start index.html");
+            cout << "Dashboard opened in browser.\n";
+        }
+    } while (choice != 7);
 
+    
     return 0;
 }
+

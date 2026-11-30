@@ -1,0 +1,112 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #fdf6f9; /* Soft pastel pink background */
+  color: #333;
+  margin: 0;
+  padding: 30px;
+}
+
+.container {
+  max-width: 850px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 25px 30px;
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(230, 160, 190, 0.18);
+}
+
+header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+header h1 {
+  color: #d65a88;
+  margin: 0;
+  font-size: 2rem;
+}
+
+header p {
+  color: #777;
+  margin-top: 6px;
+}
+
+.stats {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.card {
+  flex: 1;
+  background: #fff0f5;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+  border: 1px solid #f7d6e3;
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #888;
+}
+
+.card p {
+  margin: 8px 0 0;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #d65a88;
+}
+
+h2 {
+  color: #555;
+  font-size: 1.2rem;
+  margin-top: 25px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th {
+  background-color: #f48fb1;
+  color: white;
+  text-align: left;
+  padding: 12px;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid #f2e6eb;
+}
+
+tr:hover {
+  background-color: #fff9fb;
+}
+
+.badge-ok {
+  background-color: #d4edda;
+  color: #155724;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.badge-low {
+  background-color: #ffdce0;
+  color: #b71c1c;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
